@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dunkin' Donuts Order Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #ffa552 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #ff6b35;
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .tagline {
+            color: #d4145a;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .order-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #ff6b35;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #d4145a;
+            padding-bottom: 10px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, #fff 0%, #fff5f0 100%);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid #ff6b35;
+        }
+
+        .item-name {
+            color: #d4145a;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .item-price {
+            color: #ff6b35;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-control button {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .quantity-control button:hover {
+            background: #d4145a;
+        }
+
+        .quantity-control input {
+            width: 60px;
+            text-align: center;
+            font-size: 1.1em;
+            border: 2px solid #ff6b35;
+            border-radius: 5px;
+            padding: 5px;
+        }
+
+        .customer-info {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #d4145a;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ff6b35;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .order-summary {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            margin-top: 15px;
+            border-top: 3px solid #d4145a;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+
+        .submit-btn {
+            background: #d4145a;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212,20,90,0.4);
+        }
+
+        .submit-btn:hover {
+            background: #ff6b35;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212,20,90,0.5);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 968px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-summary {
+                position: static;
+            }
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DUNKIN' DONUTS</h1>
+            <p class="tagline">Order Form</p>
+        </header>
+
+        <div class="grid-layout">
+            <div>
+                <div class="order-section">
+                    <h2>🍩 Classic Donuts</h2>
+                    <div class="menu-grid">
+                        <div class="menu-item">
+                            <div class="item-name">Glazed Donut</div>
+                            <div class="item-price">₱65</div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('glazed', -1)">-</button>
+                                <input type="number" id="glazed" value="0" min="0" readonly>
+                                <button onclick="updateQuantity('glazed', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-name">Chocolate Frosted</div>
+                            <div class="item-price">₱75</div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('chocolate', -1)">-</button>
+                                <input type="number" id="chocolate" value="0" min="0" readonly>
+                                <button onclick="updateQuantity('chocolate', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-name">Boston Kreme</div>
+                            <div class="item-price">₱85</div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('boston', -1)">-</button>
+                                <input type="number" id="boston" value="0" min="0" readonly>
+                                <button onclick="updateQuantity('boston', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-name">Strawberry Frosted</div>
+                            <div class="item-price">₱75</div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('strawberry', -1)">-</button>
+                                <input type="number" id="strawberry" value="0" min="0" readonly>
+                                <button onclick="updateQuantity('strawberry', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-section">
+                    <h2>☕ Coffee & Beverages</h2>
+                    <div class="menu-grid">
+                        <div class="menu-item">
+                            <div class="item-name">Original Blend Coffee</div>
+                            <div class="item-price">₱95</div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('coffee', -1)">-</button>
+                                <input type="number" id="coffee" value="0" min="0" readonly>
+                                <button onclick="updateQuantity('coffee', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-name">Caramel Macchiato</div>
+                            <div class="item-price">₱145</div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('macchiato', -1)">-</button>
+                                <input type="number" id="macchiato" value="0" min="0" readonly>
+                                <button onclick="updateQuantity('macchiato', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-name">Iced Latte</div>
+                            <div class="item-price">₱125</div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('latte', -1)">-</button>
+                                <input type="number" id="latte" value="0" min="0" readonly>
+                                <button onclick="updateQuantity('latte', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-name">Coolatta®</div>
+                            <div class="item-price">₱155</div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('coolatta', -1)">-</button>
+                                <input type="number" id="coolatta" value="0" min="0" readonly>
+                                <button onclick="updateQuantity('coolatta', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-section">
+                    <h2>🥐 Breakfast Sandwiches</h2>
+                    <div class="menu-grid">
+                        <div class="menu-item">
+                            <div class="item-name">Bacon, Egg & Cheese</div>
+                            <div class="item-price">₱165</div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('bacon', -1)">-</button>
+                                <input type="number" id="bacon" value="0" min="0" readonly>
+                                <button onclick="updateQuantity('bacon', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-name">Sausage Wake-Up Wrap</div>
+                            <div class="item-price">₱135</div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('sausage', -1)">-</button>
+                                <input type="number" id="sausage" value="0" min="0" readonly>
+                                <button onclick="updateQuantity('sausage', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-name">Veggie Egg White</div>
+                            <div class="item-price">₱145</div>
+                            <div class="quantity-control">
+                                <button onclick="updateQuantity('veggie', -1)">-</button>
+                                <input type="number" id="veggie" value="0" min="0" readonly>
+                                <button onclick="updateQuantity('veggie', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="customer-info">
+                    <h2>📋 Customer Information</h2>
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="phone" placeholder="09XX XXX XXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Address *</label>
+                        <textarea id="address" placeholder="Enter complete delivery address" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Order Type *</label>
+                        <select id="orderType">
+                            <option value="delivery">Delivery</option>
+                            <option value="pickup">Pick-up</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Special Instructions</label>
+                        <textarea id="notes" placeholder="Any special requests? (optional)"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="order-summary">
+                    <h2>🛒 Order Summary</h2>
+                    <div id="summaryItems"></div>
+                    <div class="summary-total">
+                        <span>TOTAL:</span>
+                        <span id="totalPrice">₱0</span>
+                    </div>
+                    <button class="submit-btn" onclick="submitOrder()">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const menuItems = {
+            glazed: { name: 'Glazed Donut', price: 65 },
+            chocolate: { name: 'Chocolate Frosted', price: 75 },
+            boston: { name: 'Boston Kreme', price: 85 },
+            strawberry: { name: 'Strawberry Frosted', price: 75 },
+            coffee: { name: 'Original Blend Coffee', price: 95 },
+            macchiato: { name: 'Caramel Macchiato', price: 145 },
+            latte: { name: 'Iced Latte', price: 125 },
+            coolatta: { name: 'Coolatta®', price: 155 },
+            bacon: { name: 'Bacon, Egg & Cheese', price: 165 },
+            sausage: { name: 'Sausage Wake-Up Wrap', price: 135 },
+            veggie: { name: 'Veggie Egg White', price: 145 }
+        };
+
+        function updateQuantity(item, change) {
+            const input = document.getElementById(item);
+            let currentValue = parseInt(input.value);
+            let newValue = currentValue + change;
+            
+            if (newValue < 0) newValue = 0;
+            
+            input.value = newValue;
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const summaryDiv = document.getElementById('summaryItems');
+            const totalDiv = document.getElementById('totalPrice');
+            let total = 0;
+            let html = '';
+
+            for (let item in menuItems) {
+                const qty = parseInt(document.getElementById(item).value);
+                if (qty > 0) {
+                    const itemTotal = qty * menuItems[item].price;
+                    total += itemTotal;
+                    html += `
+                        <div class="summary-item">
+                            <span>${menuItems[item].name} (x${qty})</span>
+                            <span>₱${itemTotal}</span>
+                        </div>
+                    `;
+                }
+            }
+
+            if (html === '') {
+                summaryDiv.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
+            } else {
+                summaryDiv.innerHTML = html;
+            }
+
+            totalDiv.textContent = '₱' + total;
+        }
+
+        function submitOrder() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const orderType = document.getElementById('orderType').value;
+            const notes = document.getElementById('notes').value;
+
+            if (!name || !phone || !address) {
+                alert('Please fill in all required fields (Name, Phone, Address)');
+                return;
+            }
+
+            let orderDetails = 'ORDER SUMMARY\n\n';
+            let total = 0;
+            let hasItems = false;
+
+            for (let item in menuItems) {
+                const qty = parseInt(document.getElementById(item).value);
+                if (qty > 0) {
+                    hasItems = true;
+                    const itemTotal = qty * menuItems[item].price;
+                    total += itemTotal;
+                    orderDetails += `${menuItems[item].name} x${qty} - ₱${itemTotal}\n`;
+                }
+            }
+
+            if (!hasItems) {
+                alert('Please add items to your order!');
+                return;
+            }
+
+            orderDetails += `\nTOTAL: ₱${total}\n\n`;
+            orderDetails += `CUSTOMER INFORMATION\n`;
+            orderDetails += `Name: ${name}\n`;
+            orderDetails += `Phone: ${phone}\n`;
+            orderDetails += `Address: ${address}\n`;
+            orderDetails += `Order Type: ${orderType.toUpperCase()}\n`;
+            if (notes) orderDetails += `Notes: ${notes}\n`;
+
+            alert(orderDetails + '\n✅ Order placed successfully!\nWe will contact you shortly to confirm your order.');
+            
+            // Reset form
+            location.reload();
+        }
+
+        // Initialize summary on page load
+        updateSummary();
+    </script>
+</body>
+</html>
